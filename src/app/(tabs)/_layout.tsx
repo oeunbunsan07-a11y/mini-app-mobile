@@ -39,6 +39,10 @@ export default function TabsLayout() {
           shadowRadius: 20,
         },
 
+        sceneStyle : {
+          backgroundColor : "white"
+        },
+
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '600',
