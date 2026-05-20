@@ -1,0 +1,131 @@
+import AppText from '@/components/customs/app-text';
+import {
+  Ionicons,
+  MaterialCommunityIcons,
+} from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+
+export default function TabsLayout() {
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+
+        tabBarActiveTintColor: '#2563EB',
+        tabBarInactiveTintColor: '#94A3B8',
+
+        tabBarStyle: {
+          position: 'absolute',
+          bottom: 20,
+          left: 16,
+          right: 16,
+          elevation: 0,
+
+          backgroundColor: '#FFFFFF',
+          borderRadius: 24,
+
+          height: 70,
+          paddingBottom: 10,
+          paddingTop: 10,
+
+          borderTopWidth: 0,
+
+          shadowColor: '#000',
+          shadowOffset: {
+            width: 0,
+            height: 10,
+          },
+          shadowOpacity: 0.08,
+          shadowRadius: 20,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '600',
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+
+          tabBarLabel: ({ color }) => (
+            <AppText
+              style={{
+                color,
+                fontSize: 12,
+                marginBottom: 4,
+              }}
+            >
+              ទំព័រដើម
+            </AppText>
+          ),
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'home' : 'home-outline'}
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="calendar"
+        options={{
+          tabBarLabel: ({ color }) => (
+            <AppText
+              style={{
+                color,
+                fontSize: 12,
+                marginBottom: 4,
+              }}
+            >
+              ប្រតិទិន
+            </AppText>
+          ),
+
+          tabBarIcon: ({ color, size, focused }) => (
+            <MaterialCommunityIcons
+              name={
+                focused
+                  ? 'calendar-month'
+                  : 'calendar-month-outline'
+              }
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="profile"
+        options={{
+          tabBarLabel: ({ color }) => (
+            <AppText
+              style={{
+                color,
+                fontSize: 12,
+                marginBottom: 4,
+              }}
+            >
+              ប្រូហ្វាល់
+            </AppText>
+          ),
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={
+                focused
+                  ? 'person'
+                  : 'person-outline'
+              }
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

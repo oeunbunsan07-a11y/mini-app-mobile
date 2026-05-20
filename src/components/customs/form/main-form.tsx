@@ -1,3 +1,4 @@
+import { authService } from '@/apis/services/auth-service'
 import { useLoading } from '@/contexts/loading-context'
 import { zodResolver } from '@hookform/resolvers/zod'
 import React from 'react'
@@ -12,15 +13,30 @@ const schema = z
     name: z.string().min(2, 'ឈ្មោះខ្លីពេក'),
     email: z.email('អ៊ីមែលមិនត្រឹមត្រូវ'),
     pass: z.string().min(6, 'ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 6 តួអក្សរ'),
-    confirmPass: z.string(),
-  })
-  .refine((data) => data.pass === data.confirmPass, {
-    message: 'ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ',
-    path: ['confirmPass'],
-  })
+  });
 
 const MainForm = () => {
   const { setIsLoading } = useLoading();
+
+  const handleRegister = async (name: any, email: any, password: any) => {
+
+    const payload = {
+      "name": name,
+      "email": email,
+      "password": password
+    }
+
+    try {
+      setIsLoading(true);
+      const res = await authService.register(payload);
+      alert(JSON.stringify(res))
+    } catch (error) {
+      // alert(JSON.stringify(error));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const {
     control,
     handleSubmit,
@@ -31,19 +47,14 @@ const MainForm = () => {
       name: '',
       email: '',
       pass: '',
-      confirmPass: '',
     },
   })
 
   const onSubmit = async (data: any) => {
-    try {
-      setIsLoading(true);
-      await new Promise((resolve) => setTimeout(resolve, 5000))
-    } catch (error) {
+    console.log();
 
-    } finally {
-      setIsLoading(false)
-    }
+    const { name, email, pass } = data;
+    handleRegister(name, email, pass);
   }
 
   const onErrorSound = () => {
@@ -123,32 +134,6 @@ const MainForm = () => {
           {onErrorSound()}
           <AppText style={{ color: 'red', fontSize: 14, marginInlineStart: 4 }}>{errors.pass.message}</AppText>
 
-        </>
-      )}
-
-      <Controller
-        control={control}
-        name="confirmPass"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            label={<AppText>{"បញ្ជាក់ពាក្យសម្ងាត់"}</AppText>}
-            mode="outlined"
-            secureTextEntry
-            value={value}
-            onChangeText={onChange}
-            error={!!errors.confirmPass}
-            style={{
-              backgroundColor: '#ffff',
-            }}
-          />
-        )}
-      />
-      {errors.confirmPass && (
-        <>
-          {onErrorSound()}
-          <AppText style={{ color: 'red', fontSize: 14, marginInlineStart: 4 }}>
-            {errors.confirmPass.message}
-          </AppText>
         </>
       )}
 

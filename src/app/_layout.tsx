@@ -1,3 +1,4 @@
+import { AuthGuard } from "@/components/guard/auth-guard";
 import { LoadingProvider } from "@/contexts/loading-context";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
@@ -14,19 +15,21 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <PaperProvider>
         <LoadingProvider>
-          <SafeAreaView style={{ flex: 1 }}>
-            <View style={{ flex: 1 }}>
-              <Stack
-                screenOptions={{
-                  headerShown: true,
-                  contentStyle: {
-                    backgroundColor: "white",
-                    padding: 16
-                  }
-                }}
-              />
-            </View>
-          </SafeAreaView>
+          <AuthGuard>
+            <SafeAreaView style={{ flex: 1 }}>
+              <View style={{ flex: 1 }}>
+                <Stack
+                  screenOptions={{
+                    headerShown: true,
+                    contentStyle: {
+                      backgroundColor: "white",
+                      padding: 16
+                    }
+                  }}
+                />
+              </View>
+            </SafeAreaView>
+          </AuthGuard>
         </LoadingProvider>
       </PaperProvider>
     </SafeAreaProvider>
