@@ -1,6 +1,6 @@
 import { todoService } from '@/apis/services/todo-service';
 import TodoCard from "@/components/customs/todo/todo-card";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   Pressable,
@@ -14,7 +14,6 @@ import AppText from '../app-text';
 
 import { useLoading } from '@/contexts/loading-context';
 import Entypo from '@expo/vector-icons/Entypo';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 
 const loadTodos = async () => {
@@ -25,18 +24,12 @@ const loadTodos = async () => {
 
 export default function TodoListing() {
   const [openModal, setOpenModal] = useState(false);
+  const [todos, setTodos] = useState();
   const { setIsLoading } = useLoading();
 
-  const queryClient = useQueryClient();
-
-  const { data: todos = null, isLoading, error, refetch } = useQuery({
-    queryKey: ['todos'],
-    queryFn: loadTodos,
-  });
-
-  React.useEffect(() => {
-    setIsLoading(isLoading);
-  }, [isLoading]);
+  useEffect(() => {
+    loadTodos();
+  }, []);
 
   const [form, setForm] = useState({
     title: '',
@@ -45,19 +38,39 @@ export default function TodoListing() {
     status: ''
   });
 
-  const handleCreateTodo = useMutation({
-    mutationFn: todoService.createTodo,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["todos"] });
-      setOpenModal(false);
-      setForm({
-        title: "",
-        description: "",
-        priority: "",
-        status: "",
-      });
+  const loadTodos = async () => {
+    try {
+      setIsLoading(true);
+      const res = await todoService.getAll();
+      setTodos(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
     }
-  })
+  };
+
+  const handleCreateTodo = async (payload: any) => {
+    try {
+      const res = await todoService.createTodo(payload);
+
+      if (res.success) {
+        setOpenModal(false);
+        setForm({
+          title: '',
+          description: '',
+          priority: '',
+          status: ''
+        })
+        loadTodos();
+      };
+
+    } catch (error) {
+      console.log(error);
+    } finally {
+
+    }
+  };
 
   const onSubmit = async () => {
     const { title, description, priority, status } = form;
@@ -69,7 +82,7 @@ export default function TodoListing() {
       "status": status,
     };
 
-    handleCreateTodo.mutate(payload);
+    handleCreateTodo(payload);
   };
 
   return (

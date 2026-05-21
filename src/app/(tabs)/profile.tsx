@@ -1,6 +1,9 @@
 import { authService } from '@/apis/services/auth-service';
+import AppText from '@/components/customs/app-text';
 import { useLoading } from '@/contexts/loading-context';
+import { tokenStorage } from '@/storages';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   Image,
@@ -8,6 +11,7 @@ import {
   Text,
   View
 } from 'react-native';
+import { Button } from 'react-native-paper';
 
 export default function ProfileScreen() {
   const [user, setUser]: any = useState();
@@ -33,7 +37,6 @@ export default function ProfileScreen() {
   return (
     <View>
       <View>
-
         {/* Avatar */}
         <View style={styles.avatarContainer}>
           <Image
@@ -123,6 +126,13 @@ export default function ProfileScreen() {
 
         </View>
       </View>
+
+      <Button mode="contained" onPress={() => {
+        tokenStorage.clear();
+        router.replace("/log-in");
+      }}>
+        <AppText style={{ color : "white" }}>{"ចាកចេញ"}</AppText>
+      </Button>
     </View>
   );
 }

@@ -1,4 +1,5 @@
 import AppText from '@/components/customs/app-text';
+import { AuthGuard } from '@/components/guard/auth-guard';
 import {
   Ionicons,
   MaterialCommunityIcons,
@@ -7,6 +8,7 @@ import { Tabs } from 'expo-router';
 
 export default function TabsLayout() {
   return (
+    <AuthGuard>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -131,5 +133,6 @@ export default function TabsLayout() {
         }}
       />
     </Tabs>
+    </AuthGuard>
   );
 }

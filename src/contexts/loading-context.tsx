@@ -15,7 +15,7 @@ export const LoadingProvider = ({ children }: any) => {
     isLoading,
     setIsLoading
   }}>
-    <Loading />
+    <Loading /> {/* Your Loading UI Component */}
     {children}
   </LoadingContext.Provider>
 }

@@ -6,9 +6,9 @@ import React from 'react';
 import {
   Image,
   StyleSheet,
-  Text,
-  View,
+  View
 } from 'react-native';
+import AppText from '../app-text';
 
 type TodoCardProps = {
   item: {
@@ -58,9 +58,9 @@ export default function TodoCard({
 
         {/* Header */}
         <View style={styles.header}>
-          <Text style={styles.title}>
+          <AppText style={styles.title}>
             {item.title}
-          </Text>
+          </AppText>
 
           <View
             style={[
@@ -70,16 +70,16 @@ export default function TodoCard({
               },
             ]}
           >
-            <Text style={styles.badgeText}>
+            <AppText style={styles.badgeText}>
               {item.priority.toUpperCase()}
-            </Text>
+            </AppText>
           </View>
         </View>
 
         {/* Description */}
-        <Text style={styles.description}>
+        <AppText style={styles.description}>
           {item.description}
-        </Text>
+        </AppText>
 
         {/* Status */}
         <View style={styles.row}>
@@ -89,7 +89,7 @@ export default function TodoCard({
             color={statusColor}
           />
 
-          <Text
+          <AppText
             style={[
               styles.statusText,
               {
@@ -98,7 +98,7 @@ export default function TodoCard({
             ]}
           >
             {item.status}
-          </Text>
+          </AppText>
         </View>
 
         {/* Dates */}
@@ -111,12 +111,12 @@ export default function TodoCard({
               color="#64748B"
             />
 
-            <Text style={styles.metaText}>
+            <AppText style={styles.metaText}>
               Created:{' '}
               {new Date(
                 item.createdAt
               ).toLocaleDateString()}
-            </Text>
+            </AppText>
           </View>
 
           <View style={styles.metaRow}>
@@ -126,12 +126,12 @@ export default function TodoCard({
               color="#64748B"
             />
 
-            <Text style={styles.metaText}>
+            <AppText style={styles.metaText}>
               Updated:{' '}
               {new Date(
                 item.updatedAt
               ).toLocaleDateString()}
-            </Text>
+            </AppText>
           </View>
 
         </View>
@@ -146,14 +146,14 @@ export default function TodoCard({
               color="#64748B"
             />
 
-            <Text style={styles.userText}>
+            <AppText style={styles.userText}>
               {item.userId.slice(0, 10)}...
-            </Text>
+            </AppText>
           </View>
 
-          <Text style={styles.version}>
+          <AppText style={styles.version}>
             v{item.__v}
-          </Text>
+          </AppText>
 
         </View>
 
@@ -197,7 +197,6 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: 22,
-    fontWeight: '700',
     color: '#0F172A',
     flex: 1,
   },

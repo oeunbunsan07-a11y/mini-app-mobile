@@ -1,16 +1,15 @@
+import { authService } from '@/apis/services/auth-service';
 import { tokenStorage } from '@/storages';
 import { router } from 'expo-router';
 import { jwtDecode } from 'jwt-decode';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
 
 type JwtPayload = {
   exp?: number;
 };
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [authState, setAuthState] = useState<'loading' | 'authenticated' | 'unauthenticated'>('loading');
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -18,35 +17,25 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         const token = await tokenStorage.getToken();
 
         if (!token) {
+          setAuthState('unauthenticated');
           return;
         }
 
         const decoded = jwtDecode<JwtPayload>(token);
-
-        // exp is in seconds
         const currentTime = Date.now() / 1000;
-
-        const isExpired = decoded.exp
-          ? decoded.exp < currentTime
-          : true;
+        const isExpired = decoded.exp ? decoded.exp < currentTime : true;
 
         if (isExpired) {
-          // You should call refresh token here.
-          await tokenStorage.removeToken();
-          router.replace('/(auth)/log-in');
+          await authService.refreshToken();
+          router.replace("/(tabs)")
           return;
         }
 
-        setIsAuthenticated(true);
-
+        setAuthState('authenticated');
       } catch (error) {
         console.error('Invalid token:', error);
-
-        await tokenStorage.removeToken();
-        router.replace('/(auth)/log-in');
-
-      } finally {
-        setLoading(false);
+        await tokenStorage.clear()
+        setAuthState('unauthenticated');
       }
     };
 
@@ -54,26 +43,12 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (loading) return;
-
-    if (!isAuthenticated) {
+    if (authState === 'unauthenticated') {
       router.replace('/(auth)/log-in');
     }
-  }, [isAuthenticated, loading]);
+  }, [authState]);
 
-  if (loading) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}
-      >
-        <ActivityIndicator size="large" />
-      </View>
-    );
-  }
+  if (authState === 'loading') return null; // or a spinner
 
   return <>{children}</>;
 }

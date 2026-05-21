@@ -6,22 +6,21 @@ import { View } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+// import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 
 export default function RootLayout() {
-  const queryClient = new QueryClient();
+  // const queryClient = new QueryClient();
   useFonts({
     k1: require("@/assets/fonts/KantumruyPro-Regular.ttf"),
     k2: require("@/assets/fonts/Siemreap-Regular.ttf"),
   });
   return <>
     <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-
+      {/* <QueryClientProvider client={queryClient}> */}
         <PaperProvider>
-          <LoadingProvider>
             <AuthGuard>
+          <LoadingProvider>
               <SafeAreaView style={{ flex: 1 }}>
                 <View style={{ flex: 1 }}>
                   <Stack
@@ -35,11 +34,10 @@ export default function RootLayout() {
                   />
                 </View>
               </SafeAreaView>
-            </AuthGuard>
           </LoadingProvider>
+            </AuthGuard>
         </PaperProvider>
-      </QueryClientProvider>
-
+      {/* </QueryClientProvider> */}
     </SafeAreaProvider>
   </>
 }
