@@ -2,7 +2,10 @@ import { tokenStorage } from "@/storages";
 import axios from "axios";
 
 export const apiInstance = axios.create({
-  baseURL: "http://localhost:8080/api",
+
+  // baseURL: "http://localhost:8080/api",
+  baseURL: "http://192.168.168.128:8080/api",
+
   headers: {
     "Content-Type": "application/json",
   },

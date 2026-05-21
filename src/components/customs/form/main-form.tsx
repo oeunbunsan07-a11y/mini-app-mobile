@@ -19,13 +19,11 @@ const MainForm = () => {
   const { setIsLoading } = useLoading();
 
   const handleRegister = async (name: any, email: any, password: any) => {
-
     const payload = {
       "name": name,
       "email": email,
       "password": password
     }
-
     try {
       setIsLoading(true);
       const res = await authService.register(payload);

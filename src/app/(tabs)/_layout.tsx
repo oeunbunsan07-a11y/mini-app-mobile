@@ -17,8 +17,8 @@ export default function TabsLayout() {
         tabBarStyle: {
           position: 'absolute',
           bottom: 20,
-          left: 16,
-          right: 16,
+          left: 1,
+          right: 1,
           elevation: 0,
 
           backgroundColor: '#FFFFFF',

@@ -7,8 +7,8 @@ const Index = () => {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <AppText>{"ចំនួនការងារសរុប"}</AppText>
-        <AppText>{"10"}</AppText>
+        <AppText style={{ fontSize : 20 }}>{"ចំនួនការងារសរុប"}</AppText>
+        <AppText style={{ fontSize : 20 }}>{"10"}</AppText>
       </View>
 
       <TodoListing />
